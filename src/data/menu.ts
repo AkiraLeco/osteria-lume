@@ -1088,7 +1088,6 @@ export const sampleMenu: Menu = {
       "Eighty recipes from across Italy, from Piedmont to Sicily, with fresh pasta made every morning. No rush.",
     ),
     address: "Rua das Oliveiras, 120 · Vila Madalena, São Paulo – SP",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Vila+Madalena+S%C3%A3o+Paulo",
     phone: "+55 11 3000-0000",
     whatsapp: "+55 11 90000-0000",
     instagram: "osterialume",

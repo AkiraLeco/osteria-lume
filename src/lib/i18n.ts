@@ -54,7 +54,6 @@ const pt = {
   info: {
     title: "Visite-nos",
     address: "Endereço",
-    openMap: "Abrir no mapa",
     hours: "Horário de funcionamento",
     closed: "Fechado",
     today: "hoje",
@@ -122,7 +121,6 @@ const en: Dictionary = {
   info: {
     title: "Visit us",
     address: "Address",
-    openMap: "Open in maps",
     hours: "Opening hours",
     closed: "Closed",
     today: "today",

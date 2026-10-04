@@ -90,9 +90,9 @@ Aplicação web de **cardápio digital** para um restaurante italiano **fictíci
 - **Troca de idioma** PT/EN, com a escolha lembrada no navegador.
 
 **Informações do restaurante**
-- Endereço com link para o Google Maps (mapa incorporado é opcional).
+- Endereço (só texto: como o restaurante é fictício, não há link para mapa).
 - Horário de funcionamento, com indicação "Aberto agora" / "Fechado".
-- Telefone, WhatsApp e Instagram.
+- Telefone, WhatsApp e Instagram, só como texto, sem links, para não apontar para números ou perfis reais.
 
 ### 4.2 Painel administrativo
 
@@ -182,7 +182,7 @@ O restaurante não tem marca, então será criada uma identidade para o portfól
 
 ```
 restaurant_info  (registro único)
-  name, tagline_pt, tagline_en, address, maps_url, phone, whatsapp, instagram,
+  name, tagline_pt, tagline_en, address, phone, whatsapp, instagram,
   opening_hours (json: dia -> [abre, fecha])
 
 categories

@@ -60,7 +60,6 @@ export type RestaurantInfo = {
   tagline: Localized;
   about: Localized;
   address: string;
-  mapsUrl: string;
   phone: string;
   whatsapp: string;
   instagram: string;

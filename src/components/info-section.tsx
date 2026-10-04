@@ -1,11 +1,9 @@
-import { AtSign, Clock, ExternalLink, MapPin, MessageCircle, Phone } from "lucide-react";
+import { AtSign, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale, RestaurantInfo } from "@/lib/types";
 import { OpeningHoursTable } from "./opening-hours";
 
 type Props = { restaurant: RestaurantInfo; locale: Locale; dict: Dictionary };
-
-const digits = (phone: string) => phone.replace(/\D/g, "");
 
 function Block({ icon: Icon, title, children }: { icon: typeof Clock; title: string; children: React.ReactNode }) {
   return (
@@ -20,7 +18,8 @@ function Block({ icon: Icon, title, children }: { icon: typeof Clock; title: str
 }
 
 export function InfoSection({ restaurant, locale, dict }: Props) {
-  const linkClass = "inline-flex min-h-11 items-center gap-2 text-text underline-offset-4 hover:text-accent hover:underline";
+  // Restaurante fictício: endereço e contatos aparecem só como texto, sem links para lugares ou perfis reais.
+  const itemClass = "flex min-h-11 items-center gap-2 text-text";
 
   return (
     <section id="info" aria-labelledby="info-title" className="border-t border-border bg-surface-2/50">
@@ -31,10 +30,6 @@ export function InfoSection({ restaurant, locale, dict }: Props) {
         <div className="grid gap-4 md:grid-cols-3 md:gap-6">
           <Block icon={MapPin} title={dict.info.address}>
             <p className="text-base">{restaurant.address}</p>
-            <a href={restaurant.mapsUrl} target="_blank" rel="noopener noreferrer" className={`mt-2 ${linkClass}`}>
-              {dict.info.openMap}
-              <ExternalLink aria-hidden className="size-4" />
-            </a>
           </Block>
 
           <Block icon={Clock} title={dict.info.hours}>
@@ -43,36 +38,20 @@ export function InfoSection({ restaurant, locale, dict }: Props) {
 
           <Block icon={Phone} title={dict.info.contact}>
             <ul className="flex flex-col">
-              <li>
-                <a href={`tel:+${digits(restaurant.phone)}`} className={linkClass}>
-                  <Phone aria-hidden className="size-4 text-muted" />
-                  <span className="sr-only">{dict.info.phone}: </span>
-                  {restaurant.phone}
-                </a>
+              <li className={itemClass}>
+                <Phone aria-hidden className="size-4 text-muted" />
+                <span className="sr-only">{dict.info.phone}: </span>
+                {restaurant.phone}
               </li>
-              <li>
-                <a
-                  href={`https://wa.me/${digits(restaurant.whatsapp)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
-                  <MessageCircle aria-hidden className="size-4 text-muted" />
-                  <span className="sr-only">{dict.info.whatsapp}: </span>
-                  {restaurant.whatsapp}
-                </a>
+              <li className={itemClass}>
+                <MessageCircle aria-hidden className="size-4 text-muted" />
+                <span className="sr-only">{dict.info.whatsapp}: </span>
+                {restaurant.whatsapp}
               </li>
-              <li>
-                <a
-                  href={`https://instagram.com/${restaurant.instagram}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
-                  <AtSign aria-hidden className="size-4 text-muted" />
-                  <span className="sr-only">{dict.info.instagram}: </span>
-                  {restaurant.instagram}
-                </a>
+              <li className={itemClass}>
+                <AtSign aria-hidden className="size-4 text-muted" />
+                <span className="sr-only">{dict.info.instagram}: </span>
+                {restaurant.instagram}
               </li>
             </ul>
           </Block>
