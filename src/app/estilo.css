@@ -59,3 +59,6 @@
     @keyframes surgir { from { opacity: 0; transform: translateY(28px); } }
   }
 }
+
+/* Aviso de demonstração, como nos outros exemplos */
+.aviso { margin: 0; padding: .5rem 1rem; background: #2a1a10; color: #f6efe8; font-size: .875rem; line-height: 1.35; text-align: center; }

@@ -14,6 +14,7 @@ export function Hero({ restaurant, locale, dict, dishes }: Props) {
   const { hero } = dict;
   return (
     <>
+      <p className="aviso">{dict.footer.demo}</p>
       <Topo
         marca={restaurant.name}
         rotulo="Menu"

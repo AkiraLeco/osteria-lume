@@ -13,6 +13,12 @@ export function SiteFooter({ name, dict }: { name: string; dict: Dictionary }) {
           <span className="font-serif text-lg font-semibold text-text">{name}</span> · {dict.footer.priceNote}
         </p>
         <p>{dict.footer.fictional}</p>
+        <p>
+          {dict.footer.madeBy}{" "}
+          <a href="https://leandroakira.netlify.app" className="inline-flex min-h-11 items-center text-text underline underline-offset-4">
+            Leandro Akira
+          </a>
+        </p>
         <details className="group">
           <summary className="inline-flex min-h-11 cursor-pointer items-center text-text underline-offset-4 hover:underline">
             {dict.footer.credits} ({entries.length})

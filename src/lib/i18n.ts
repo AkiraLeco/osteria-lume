@@ -71,7 +71,9 @@ const pt = {
   },
   weekdays: ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"],
   footer: {
-    fictional: "Restaurante fictício · projeto de portfólio.",
+    fictional: "Restaurante fictício: nomes, preços e contatos são inventados.",
+    demo: "Demonstração: restaurante fictício. Não recebe pedidos nem reservas.",
+    madeBy: "Site criado por",
     credits: "Créditos das fotos",
     priceNote: "Preços em reais. Serviço não incluso.",
   },
@@ -145,7 +147,9 @@ const en: Dictionary = {
   },
   weekdays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
   footer: {
-    fictional: "Fictional restaurant · portfolio project.",
+    fictional: "Fictional restaurant: names, prices and contacts are made up.",
+    demo: "Demo: fictional restaurant. No orders or bookings.",
+    madeBy: "Website by",
     credits: "Photo credits",
     priceNote: "Prices in Brazilian reais. Service not included.",
   },

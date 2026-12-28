@@ -1,8 +1,8 @@
-# Osteria Lume · Cardápio Digital
+# Osteria Lume: cardápio digital
 
-**Demo:** https://osteria-lume.vercel.app
+**No ar:** https://osteria-lume.vercel.app
 
-Cardápio digital de um restaurante italiano **fictício**, feito como projeto de portfólio.
+Cardápio digital de um restaurante italiano **fictício**, criado para demonstração.
 Funciona em qualquer tamanho de tela, com prioridade para o celular (o cliente chega pelo QR Code da mesa).
 
 > A definição completa do projeto (premissas, escopo e decisões) está em [docs/PROJETO.md](docs/PROJETO.md).

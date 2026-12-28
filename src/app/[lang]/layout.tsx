@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     openGraph: {
       title: meta.title,
       description: meta.description,
-      images: ["/images/dishes/hero.jpg"],
+      images: [{ url: "/compartilhar.jpg", width: 1200, height: 630 }],
       locale: lang === "pt" ? "pt_BR" : "en_US",
       type: "website",
     },
