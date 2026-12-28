@@ -23,7 +23,7 @@ export function InfoSection({ restaurant, locale, dict }: Props) {
 
   return (
     <section id="info" aria-labelledby="info-title" className="border-t border-border bg-surface-2/50">
-      <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+      <div className="mx-auto w-full max-w-[79rem] px-4 py-14 sm:px-6 lg:py-20">
         <h2 id="info-title" className="mb-8 font-serif text-4xl font-semibold sm:text-5xl">
           {dict.info.title}
         </h2>

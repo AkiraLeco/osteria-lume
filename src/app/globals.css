@@ -65,6 +65,8 @@
 
 /* A abertura é sempre escura, também no tema claro. */
 .cima, .capa { --bg: #0f0d0c; --text: #f7f1ea; --muted: #b3a79c; --border: #352e29; --accent: #f0803c; --on-accent: #1d0c03; --e-fundo: #0f0d0c; --e-letra: #f7f1ea; --e-apagado: #b3a79c; --e-linha: #352e29; --e-destaque: #f0803c; --e-no-destaque: #1d0c03; }
+:root { --e-lado: max(1rem, calc((100% - 76rem) / 2)); }
+@media (min-width: 640px) { :root { --e-lado: max(1.5rem, calc((100% - 76rem) / 2)); } }
 .capa .capa-foto { object-position: 62% 50%; }
 
 html {

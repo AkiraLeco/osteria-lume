@@ -8,7 +8,7 @@ export function SiteFooter({ name, dict }: { name: string; dict: Dictionary }) {
 
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-10 text-sm text-muted sm:px-6">
+      <div className="mx-auto flex w-full max-w-[79rem] flex-col gap-4 px-4 py-10 text-sm text-muted sm:px-6">
         <p>
           <span className="font-serif text-lg font-semibold text-text">{name}</span> · {dict.footer.priceNote}
         </p>

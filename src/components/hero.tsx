@@ -29,7 +29,7 @@ export function Hero({ restaurant, locale, dict, dishes }: Props) {
         <Image src="/images/dishes/hero.jpg" alt="" width={1920} height={1440} priority sizes="100vw" className="capa-foto" />
         <div className="capa-texto">
           <OpenStatus hours={restaurant.openingHours} labels={{ open: hero.openNow, closed: hero.closedNow }} />
-          <p className="rotulo mt-4">{hero.eyebrow}</p>
+          <p className="rotulo pt-4">{hero.eyebrow}</p>
           <h1 className="capa-titulo">
             {first}
             {rest.length > 0 && ","} <span>{rest.join(", ")}</span>

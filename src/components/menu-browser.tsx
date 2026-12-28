@@ -104,9 +104,9 @@ export function MenuBrowser({ categories, locale, dict }: Props) {
   };
 
   return (
-    <section id="cardapio" aria-label={dict.header.menu} className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:py-16">
+    <section id="cardapio" aria-label={dict.header.menu} className="mx-auto w-full max-w-[79rem] px-4 py-10 sm:px-6 lg:py-16">
       <div className="lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12">
-        <aside className="lg:sticky lg:top-8 lg:self-start">
+        <aside className="lg:sticky lg:top-24 lg:self-start">
           <div role="search" className="relative">
             <Search aria-hidden className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" />
             <input
