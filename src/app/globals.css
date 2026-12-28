@@ -1,11 +1,29 @@
 @import "tailwindcss";
+@import "./estilo.css";
 
 /*
  * Paleta da Osteria Lume (PROJETO.md, seção 6).
- * Todas as cores vivem em variáveis: o tema escuro só troca os valores.
- * Sem data-theme, segue a preferência do sistema; com data-theme, a escolha do usuário vence.
+ * Todas as cores vivem em variáveis. O escuro é o padrão da casa; o claro entra quando a pessoa escolhe (data-theme="light").
  */
 :root {
+  color-scheme: dark;
+  --bg: #0f0d0c;
+  --surface: #181513;
+  --surface-2: #221d1a;
+  --text: #f7f1ea;
+  --muted: #b3a79c;
+  --border: #352e29;
+  --accent: #f0803c;
+  --accent-hover: #f79a62;
+  --on-accent: #1d0c03;
+  --olive: #b3c28a;
+  --olive-soft: #2a2d22;
+  --accent-soft: #3a2318;
+  --e-fundo: var(--bg); --e-fundo2: var(--surface); --e-letra: var(--text); --e-apagado: var(--muted); --e-linha: var(--border);
+  --e-destaque: var(--accent); --e-no-destaque: var(--on-accent); --e-titulo: var(--font-cormorant), Georgia, serif; --e-peso: 700;
+}
+
+:root[data-theme="light"] {
   color-scheme: light;
   --bg: #faf8f5;
   --surface: #ffffff;
@@ -21,49 +39,10 @@
   --accent-soft: #f7e9e2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #141312;
-    --surface: #1d1b19;
-    --surface-2: #272421;
-    --text: #f3efe9;
-    --muted: #a8a097;
-    --border: #36322d;
-    --accent: #e08a62;
-    --accent-hover: #eca07c;
-    --on-accent: #141312;
-    --olive: #b3c28a;
-    --olive-soft: #2a2d22;
-    --accent-soft: #3a2820;
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #141312;
-  --surface: #1d1b19;
-  --surface-2: #272421;
-  --text: #f3efe9;
-  --muted: #a8a097;
-  --border: #36322d;
-  --accent: #e08a62;
-  --accent-hover: #eca07c;
-  --on-accent: #141312;
-  --olive: #b3c28a;
-  --olive-soft: #2a2d22;
-  --accent-soft: #3a2820;
-}
-
 /* `dark:` do Tailwind segue as mesmas regras das variáveis acima. */
 @custom-variant dark {
-  &:where([data-theme="dark"], [data-theme="dark"] *) {
+  &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
     @slot;
-  }
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
-      @slot;
-    }
   }
 }
 
@@ -83,6 +62,10 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
 }
+
+/* A abertura é sempre escura, também no tema claro. */
+.cima, .capa { --bg: #0f0d0c; --text: #f7f1ea; --muted: #b3a79c; --border: #352e29; --accent: #f0803c; --on-accent: #1d0c03; --e-fundo: #0f0d0c; --e-letra: #f7f1ea; --e-apagado: #b3a79c; --e-linha: #352e29; --e-destaque: #f0803c; --e-no-destaque: #1d0c03; }
+.capa .capa-foto { object-position: 62% 50%; }
 
 html {
   scroll-behavior: smooth;

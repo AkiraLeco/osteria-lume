@@ -1,0 +1,61 @@
+/* Estilo da casa: menu, abertura e etiquetas. É o mesmo arquivo em todos os sites.
+   Cada site define: --e-fundo, --e-fundo2, --e-letra, --e-apagado, --e-linha, --e-destaque, --e-no-destaque, --e-titulo, --e-peso. */
+.cima { position: sticky; z-index: 40; top: 0; background: var(--e-fundo); border-bottom: 1px solid var(--e-linha); color: var(--e-letra); }
+.cima-dentro { display: flex; align-items: center; gap: 1.75rem; min-height: 68px; margin: 0 auto; padding: 0 clamp(1rem, 4.5vw, 5rem); }
+.cima-marca { margin-right: auto; font: var(--e-peso) 1.5rem/1 var(--e-titulo); color: var(--e-letra); text-decoration: none; }
+.cima-links { display: flex; align-items: center; gap: 1.75rem; }
+.cima-links a, .cima-links button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-size: .8125rem; font-weight: 600; line-height: 1; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.cima-links a:not(.cima-acao) { box-shadow: inset 0 0 0 transparent; transition: color .16s ease-out; }
+.cima-links a:not(.cima-acao):hover { color: var(--e-destaque); }
+.cima .cima-acao { padding: 0 1.25rem; border-radius: 6px; background: var(--e-destaque); color: var(--e-no-destaque); font-weight: 750; }
+.cima-abre { display: none; place-items: center; width: 48px; height: 48px; margin-right: -.6rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.cima-abre i { display: block; width: 28px; height: 2px; margin: 3px 0; background: currentColor; transition: transform .2s ease-out, opacity .2s ease-out; }
+.cima-abre[aria-expanded="true"] i:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.cima-abre[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.cima-abre[aria-expanded="true"] i:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.cima :focus-visible, .capa :focus-visible { outline: 3px solid var(--e-destaque); outline-offset: 3px; }
+
+.capa { position: relative; isolation: isolate; display: flex; align-items: center; min-height: min(calc(100svh - 104px), 62rem); padding: 3rem clamp(1rem, 4.5vw, 5rem); overflow: hidden; background: var(--e-fundo); color: var(--e-letra); }
+.capa-foto { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 100%; height: 100%; object-fit: cover; }
+.capa::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, var(--e-fundo), transparent 24%), linear-gradient(90deg, var(--e-fundo) 26%, color-mix(in srgb, var(--e-fundo) 72%, transparent) 48%, transparent 78%); }
+.capa-texto { max-width: 46rem; }
+.rotulo { display: flex; align-items: center; gap: .75rem; margin: 0; color: var(--e-destaque); font-size: .8125rem; font-weight: 700; line-height: 1.4; letter-spacing: .16em; text-transform: uppercase; }
+.rotulo::before { content: ""; flex: none; width: 1.75rem; height: 2px; background: currentColor; }
+.capa .capa-titulo { max-width: none; margin: 1.1rem 0 0; font: var(--e-peso) clamp(2.7rem, 6.2vw, 6rem)/1.02 var(--e-titulo); letter-spacing: -.01em; color: var(--e-letra); text-wrap: balance; }
+.capa-titulo span { display: block; color: var(--e-destaque); }
+.capa .capa-frase { max-width: 34rem; margin: 1.4rem 0 0; font-size: 1.125rem; line-height: 1.6; color: color-mix(in srgb, var(--e-letra) 86%, transparent); }
+.capa-botoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.capa-botoes a { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 1.75rem; border: 2px solid var(--e-destaque); border-radius: 6px; background: var(--e-destaque); color: var(--e-no-destaque); font-size: .875rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: transform .16s ease-out, background-color .16s ease-out; }
+.capa-botoes a + a { border-color: color-mix(in srgb, var(--e-letra) 55%, transparent); background: transparent; color: var(--e-letra); font-weight: 650; }
+.capa-botoes a:active { transform: scale(.98); }
+@media (hover: hover) { .capa-botoes a:hover { transform: translateY(-2px); } }
+.capa-fatos { display: flex; flex-wrap: wrap; gap: 1rem 2.75rem; margin: 2.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid color-mix(in srgb, var(--e-letra) 22%, transparent); list-style: none; }
+.capa-fatos strong { display: block; font: var(--e-peso) 1.6rem/1.15 var(--e-titulo); }
+.capa-fatos span { font-size: .9375rem; color: var(--e-apagado); }
+.capa-fatos li { color: var(--e-letra); }
+
+@media (max-width: 959px) {
+  .cima-abre { display: grid; align-content: center; }
+  .cima-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem clamp(1rem, 4.5vw, 5rem) 1.5rem; background: var(--e-fundo); border-bottom: 1px solid var(--e-linha); }
+  .cima-links[data-aberto="true"] { display: flex; }
+  .cima-links a:not(.cima-acao), .cima-links button { min-height: 54px; border-bottom: 1px solid var(--e-linha); font-size: .9375rem; }
+  .cima .cima-acao { justify-content: center; min-height: 54px; margin-top: 1rem; }
+  /* A foto fica em cima e o texto embaixo */
+  .capa { align-items: flex-end; min-height: min(calc(100svh - 104px), 58rem); padding-top: min(34svh, 20rem); padding-bottom: 2.25rem; }
+  .capa-foto { inset: 0 0 auto; height: min(64svh, 38rem); }
+  .capa::before { background: linear-gradient(0deg, var(--e-fundo) 44%, color-mix(in srgb, var(--e-fundo) 70%, transparent) 60%, transparent 86%); }
+  .capa .capa-frase { font-size: 1.0625rem; }
+  .capa-fatos { justify-content: space-between; gap: 1rem; margin-top: 1.75rem; padding-top: 1.1rem; }
+  .capa-fatos strong { font-size: 1.35rem; }
+  .capa-fatos span { font-size: .875rem; }
+}
+@media (max-width: 479px) { .capa-botoes a { flex: 1 1 100%; } }
+@media (max-width: 959px) and (max-height: 500px) { .capa { padding-top: 6rem; } .capa::before { background: linear-gradient(90deg, var(--e-fundo) 40%, color-mix(in srgb, var(--e-fundo) 40%, transparent)); } .capa-foto { height: 100%; } }
+
+/* As partes surgem de leve quando entram na tela. Só onde o navegador faz isso sem script. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .surge { animation: surgir linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    @keyframes surgir { from { opacity: 0; transform: translateY(28px); } }
+  }
+}

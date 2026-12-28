@@ -48,10 +48,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf8f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#141312" },
-  ],
+  themeColor: "#0f0d0c",
 };
 
 // Aplica o tema salvo antes da primeira pintura, evitando o "piscar" do tema claro.

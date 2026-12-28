@@ -15,7 +15,7 @@ export default async function MenuPage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <Hero restaurant={restaurant} locale={lang} dict={dict} />
+      <Hero restaurant={restaurant} locale={lang} dict={dict} dishes={categories.reduce((n, c) => n + c.dishes.length, 0)} />
       <main>
         <MenuBrowser categories={categories} locale={lang} dict={dict} />
         <InfoSection restaurant={restaurant} locale={lang} dict={dict} />

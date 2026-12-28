@@ -174,7 +174,7 @@ export function MenuBrowser({ categories, locale, dict }: Props) {
         <div className="min-w-0">
           <nav
             aria-label={dict.menu.categories}
-            className="sticky top-0 z-20 -mx-4 mt-6 border-b border-border bg-bg/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden"
+            className="sticky top-[69px] z-20 -mx-4 mt-6 border-b border-border bg-bg/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden"
           >
             <ul ref={chipsRef} className="no-scrollbar flex gap-2 overflow-x-auto">
               {visible.map((category) => (
@@ -204,7 +204,7 @@ export function MenuBrowser({ categories, locale, dict }: Props) {
                 key={category.id}
                 id={`cat-${category.id}`}
                 aria-labelledby={`cat-${category.id}-title`}
-                className="scroll-mt-22 lg:scroll-mt-8"
+                className="scroll-mt-40 lg:scroll-mt-24"
               >
                 <header className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-border pb-3">
                   <h2 id={`cat-${category.id}-title`} className="font-serif text-4xl font-semibold sm:text-5xl">

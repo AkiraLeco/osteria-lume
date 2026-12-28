@@ -7,9 +7,7 @@ import { useLayoutEffect } from "react";
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
 function currentTheme(): "light" | "dark" {
-  const saved = document.documentElement.getAttribute("data-theme");
-  if (saved === "light" || saved === "dark") return saved;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"; // escuro é o padrão
 }
 
 /**

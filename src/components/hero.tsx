@@ -4,52 +4,59 @@ import type { Locale, RestaurantInfo } from "@/lib/types";
 import { LanguageLink } from "./language-link";
 import { OpenStatus } from "./open-status";
 import { ThemeToggle } from "./theme-toggle";
+import { Topo } from "./topo";
 
-type Props = { restaurant: RestaurantInfo; locale: Locale; dict: Dictionary };
+type Props = { restaurant: RestaurantInfo; locale: Locale; dict: Dictionary; dishes: number };
 
-export function Hero({ restaurant, locale, dict }: Props) {
+export function Hero({ restaurant, locale, dict, dishes }: Props) {
+  // A frase da casa vira o título: a parte depois da vírgula sai colorida.
+  const [first, ...rest] = restaurant.tagline[locale].split(", ");
+  const { hero } = dict;
   return (
-    <header className="relative isolate flex h-[72svh] min-h-[520px] max-h-[860px] flex-col text-white">
-      <Image
-        src="/images/dishes/hero.jpg"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-10 object-cover"
-      />
-      <div className="absolute inset-0 -z-10 bg-linear-to-b from-black/60 via-black/35 to-black/75" aria-hidden />
-
-      <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-3 sm:px-6">
-        <span className="font-serif text-xl font-semibold tracking-wide">{restaurant.name}</span>
-        <div className="flex items-center gap-1">
+    <>
+      <Topo
+        marca={restaurant.name}
+        rotulo="Menu"
+        links={[[dict.header.info, "#info"]]}
+        acao={[dict.hero.seeMenu, "#cardapio"]}
+      >
+        <div className="flex items-center">
           <LanguageLink target={locale === "pt" ? "en" : "pt"} label={dict.header.switchLanguage} />
           <ThemeToggle labels={{ light: dict.header.themeLight, dark: dict.header.themeDark }} />
         </div>
-      </nav>
-
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-4 pb-12 sm:px-6 md:pb-16">
-        <OpenStatus hours={restaurant.openingHours} labels={{ open: dict.hero.openNow, closed: dict.hero.closedNow }} />
-        <h1 className="mt-4 font-serif text-5xl leading-none font-semibold sm:text-7xl md:text-8xl">
-          {restaurant.name}
-        </h1>
-        <p className="mt-3 font-serif text-2xl italic sm:text-3xl">{restaurant.tagline[locale]}</p>
-        <p className="mt-4 max-w-xl text-base text-white/85 sm:text-lg">{restaurant.about[locale]}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="#cardapio"
-            className="inline-flex h-12 items-center rounded-full bg-accent px-6 font-medium text-on-accent transition hover:bg-accent-hover"
-          >
-            {dict.hero.seeMenu}
-          </a>
-          <a
-            href="#info"
-            className="inline-flex h-12 items-center rounded-full border border-white/50 px-6 font-medium transition hover:bg-white/10"
-          >
-            {dict.header.info}
-          </a>
+      </Topo>
+      <header className="capa" id="inicio">
+        <Image src="/images/dishes/hero.jpg" alt="" width={1920} height={1440} priority sizes="100vw" className="capa-foto" />
+        <div className="capa-texto">
+          <OpenStatus hours={restaurant.openingHours} labels={{ open: hero.openNow, closed: hero.closedNow }} />
+          <p className="rotulo mt-4">{hero.eyebrow}</p>
+          <h1 className="capa-titulo">
+            {first}
+            {rest.length > 0 && ","} <span>{rest.join(", ")}</span>
+          </h1>
+          <p className="capa-frase">{restaurant.about[locale]}</p>
+          <div className="capa-botoes">
+            <a href="#cardapio">{hero.seeMenu}</a>
+            <a href="#info">{dict.header.info}</a>
+          </div>
+          <ul className="capa-fatos">
+            <li>
+              <strong>
+                {dishes} {hero.dishes}
+              </strong>
+              <span>{hero.dishesNote}</span>
+            </li>
+            <li>
+              <strong>{hero.filters}</strong>
+              <span>{hero.filtersNote}</span>
+            </li>
+            <li>
+              <strong>{hero.languages}</strong>
+              <span>{hero.languagesNote}</span>
+            </li>
+          </ul>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
