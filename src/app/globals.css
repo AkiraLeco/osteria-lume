@@ -97,3 +97,14 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Proposta dos 10 pontos: cor da marca no topo e na capa, título maior, um botão. */
+.cima, .capa { --e-fundo: #46521f; --e-letra: #fffaf2; --e-apagado: #f1e6dc; --e-linha: #6d7a3c; --e-destaque: #ffcf6b; --e-no-destaque: #241800; }
+.capa .capa-titulo { font-size: clamp(2.6rem, 6vw, 6rem); line-height: 1.02; }
+.capa .capa-frase { color: var(--e-letra); }
+.capa-preco { margin: 1.25rem 0 0; font-size: 1.125rem; }
+.capa-preco strong { color: var(--e-destaque); white-space: nowrap; }
+
+/* O resto do site combina com a capa: amarelo no escuro e oliva no claro. */
+:root { --accent: #ffcf6b; --accent-hover: #ffdc93; --on-accent: #241800; --accent-soft: #33290f; }
+:root[data-theme="light"] { --accent: #46521f; --accent-hover: #333d14; --on-accent: #ffffff; --accent-soft: #eef0e0; }

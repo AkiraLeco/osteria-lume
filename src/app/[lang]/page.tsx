@@ -15,7 +15,7 @@ export default async function MenuPage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <Hero restaurant={restaurant} locale={lang} dict={dict} dishes={categories.filter((c) => c.id !== "bevande" && !c.availability).reduce((n, c) => n + c.dishes.length, 0)} />
+      <Hero restaurant={restaurant} locale={lang} dict={dict} from={Math.min(...categories.filter((c) => c.id !== "bevande").flatMap((c) => c.dishes).flatMap((d) => d.prices.map((x) => x.cents))) / 100} />
       <main>
         <MenuBrowser categories={categories} locale={lang} dict={dict} />
         <InfoSection restaurant={restaurant} locale={lang} dict={dict} />

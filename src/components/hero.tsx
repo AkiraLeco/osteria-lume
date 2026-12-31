@@ -6,11 +6,9 @@ import { OpenStatus } from "./open-status";
 import { ThemeToggle } from "./theme-toggle";
 import { Topo } from "./topo";
 
-type Props = { restaurant: RestaurantInfo; locale: Locale; dict: Dictionary; dishes: number };
+type Props = { restaurant: RestaurantInfo; locale: Locale; dict: Dictionary; from: number };
 
-export function Hero({ restaurant, locale, dict, dishes }: Props) {
-  // A frase da casa vira o título: a parte depois da vírgula sai colorida.
-  const [first, ...rest] = restaurant.tagline[locale].split(", ");
+export function Hero({ restaurant, locale, dict, from }: Props) {
   const { hero } = dict;
   return (
     <>
@@ -30,32 +28,14 @@ export function Hero({ restaurant, locale, dict, dishes }: Props) {
         <Image src="/images/dishes/hero.jpg" alt="" width={1920} height={1440} priority sizes="100vw" className="capa-foto" />
         <div className="capa-texto">
           <OpenStatus hours={restaurant.openingHours} labels={{ open: hero.openNow, closed: hero.closedNow }} />
-          <p className="rotulo pt-4">{hero.eyebrow}</p>
           <h1 className="capa-titulo">
-            {first}
-            {rest.length > 0 && ","} <span>{rest.join(", ")}</span>
+            {locale === "pt" ? "Massas frescas e pizzas" : "Fresh pasta and pizza"} <span>{locale === "pt" ? "de fermentação lenta" : "with slow fermentation"}</span>
           </h1>
           <p className="capa-frase">{restaurant.about[locale]}</p>
+          <p className="capa-preco">{locale === "pt" ? "Pratos a partir de" : "Dishes from"} <strong>R$ {from}</strong></p>
           <div className="capa-botoes">
             <a href="#cardapio">{hero.seeMenu}</a>
-            <a href="#info">{dict.header.info}</a>
           </div>
-          <ul className="capa-fatos">
-            <li>
-              <strong>
-                {dishes} {hero.dishes}
-              </strong>
-              <span>{hero.dishesNote}</span>
-            </li>
-            <li>
-              <strong>{hero.filters}</strong>
-              <span>{hero.filtersNote}</span>
-            </li>
-            <li>
-              <strong>{hero.languages}</strong>
-              <span>{hero.languagesNote}</span>
-            </li>
-          </ul>
         </div>
       </header>
     </>
