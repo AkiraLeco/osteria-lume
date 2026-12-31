@@ -25,7 +25,7 @@ export function Hero({ restaurant, locale, dict, from }: Props) {
         </div>
       </Topo>
       <header className="capa" id="inicio">
-        <Image src="/images/dishes/hero.jpg" alt="" width={1920} height={1440} priority sizes="100vw" className="capa-foto" />
+        <Image src="/images/dishes/hero.jpg" alt="" width={1920} height={1440} priority sizes="(max-width: 959px) 250vw, 70vw" className="capa-foto" />
         <div className="capa-texto">
           <OpenStatus hours={restaurant.openingHours} labels={{ open: hero.openNow, closed: hero.closedNow }} />
           <h1 className="capa-titulo">

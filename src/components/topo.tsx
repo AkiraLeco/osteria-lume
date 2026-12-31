@@ -2,15 +2,23 @@
 
 // Menu do topo. No celular, abre pelo botão de três linhas.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Props = { marca: string; links: [string, string][]; acao: [string, string]; rotulo?: string; children?: React.ReactNode };
 
 export function Topo({ marca, links, acao, rotulo = "Menu", children }: Props) {
   const [aberto, setAberto] = useState(false);
+  const [rolou, setRolou] = useState(false);
   const fechar = () => setAberto(false);
+  // Sobre a foto, o menu não tem fundo. Ao rolar ou abrir, ganha fundo para continuar legível.
+  useEffect(() => {
+    const ver = () => setRolou(window.scrollY > 40);
+    ver();
+    window.addEventListener("scroll", ver, { passive: true });
+    return () => window.removeEventListener("scroll", ver);
+  }, []);
   return (
-    <div className="cima" onKeyDown={(e) => e.key === "Escape" && fechar()}>
+    <div className="cima" data-solido={rolou || aberto} onKeyDown={(e) => e.key === "Escape" && fechar()}>
       <div className="cima-dentro">
         <a className="cima-marca" href="#inicio" onClick={fechar}>
           {marca}
